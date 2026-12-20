@@ -630,3 +630,5 @@ body.desk .fl{top:22px}body.desk .fl.l{left:20px}body.desk .fl.r{right:20px}
 .disc-x{position:absolute;right:10px;top:8px;background:transparent;border:1px solid #5a4b1c;border-radius:10px;color:#ffd54a;font-size:12px;font-weight:700;padding:4px 10px;cursor:pointer}.disc-x:hover{background:#2a2414}
 body.desk #topdisc>b{flex:none;white-space:nowrap}
 body.desk #topdisc[hidden],#topdisc[hidden]{display:none}
+.usc-b{display:inline-grid;place-items:center;height:26px;padding:0 9px;border-radius:8px;background:#0066d3;color:#fff;font-weight:900;font-size:14px;letter-spacing:.5px;line-height:1}
+.logo.big .usc-b{height:38px;padding:0 14px;border-radius:11px;font-size:20px}

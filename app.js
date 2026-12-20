@@ -360,7 +360,7 @@ const VIEWS = {
 };
 const whyTxt = c => ({ login: 'Log in to book', plan: 'Not included in your membership', venue: `Monthly limit at this venue reached (${c.lim})`, total: 'All check-ins for this month are used', trial: 'Your free classes are used. Pick a membership to keep going' }[c.why] || '');
 const steps = n => `<ol class="steps">${['Select membership', 'Sign up', 'Payment'].map((t, i) => `<li class="${i + 1 < n ? 'done' : i + 1 === n ? 'on' : ''}"><i>${i + 1 < n ? ui('check', 12) : i + 1}</i>${t}</li>`).join('')}</ol>`;
-const logo = () => `<svg viewBox="0 0 88 24" height="22" aria-label="USC"><path d="M2 13h5l3-8 5 15 3-7h4" fill="none" stroke="#4c9dff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="18" font-weight="800" font-size="17" fill="currentColor" font-family="Manrope,system-ui,sans-serif">USC</text></svg>`;
+const logo = () => `<b class="usc-b">USC</b>`;
 function qr(seed) {
   let h = hash(seed || 'pulso'), cells = '';
   const n = 21, on = (x, y) => { const f = (a, b) => x >= a && x < a + 7 && y >= b && y < b + 7; return f(0, 0) || f(n - 7, 0) || f(0, n - 7); };
