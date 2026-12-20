@@ -392,5 +392,12 @@ ACT.xtoggle = e => { const x = EXTRAS.find(y => y.id === e.dataset.id); if (!x) 
 const prevScen = SHEETS.scen;
 SHEETS.scen = () => prevScen().replace('<button class="lnk c" data-a="fabhide">', `<h2 class="fh">Additional features</h2>${EXTRAS.map(x => `<button class="scn" data-a="xtoggle" data-id="${x.id}"><span><b>${x.push ? '🔔' : S.extra.has(x.id) ? '✓' : '+'} ${x.t}</b><small>${x.d}</small></span>${ui('chev', 18)}</button>`).join('')}<button class="lnk c" data-a="fabhide">`);
 
+/* ================= onboarding: demo notes on when it opens and where answers go ================= */
+const prevOnb = VIEWS.onb;
+VIEWS.onb = t => { const h = prevOnb(t); if (S.onb?.edit) return h;
+  if (h.includes('class="onb wel"')) return h.replace('<footer class="onb-f">', '<p class="demo-n onb-dn">Demo · opens on its own the first time the app is launched after download — signed up or not.</p><footer class="onb-f">');
+  if (h.includes('class="onb done"')) return h.replace('<footer class="onb-f">', `<p class="demo-n onb-dn">Demo · answers are saved to the profile${S.me ? '' : ' when the member signs up or logs in'}, so picks follow them on web and every device. They can be changed later in Home → For you → Edit.</p><footer class="onb-f">`);
+  return h; };
+
 if (!stored) { try { localStorage.setItem('uscdemo.ver', S.ver); } catch {} if (!hadHash) setTimeout(() => { S._quiet = true; G.setScenario('v1new'); S._quiet = false; }, 0); }
 };
