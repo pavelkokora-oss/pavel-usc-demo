@@ -621,11 +621,10 @@ body.desk .fl{top:22px}body.desk .fl.l{left:20px}body.desk .fl.r{right:20px}
 
 #topdisc[hidden]{display:none}
 @media (min-width:1000px){
-  body.desk{flex-wrap:wrap;align-content:center;row-gap:16px}
-  body.desk #topdisc{flex:0 0 100%;max-width:calc(426px + min(560px,calc(100vw - 490px)));box-sizing:border-box;margin:0;display:flex;gap:12px;align-items:baseline}
+  body.desk.disc{padding-top:110px}
+  body.desk #topdisc{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:min(calc(100vw - 48px),calc(446px + min(560px,calc(100vw - 490px))));box-sizing:border-box;margin:0;display:flex;gap:12px;align-items:baseline;padding-right:90px;z-index:5}
   body.desk #topdisc p{margin:0}
-  body.desk.disc #app,body.desk.disc #cab{height:min(800px,calc(100vh - 140px))}
-  body.desk #topdisc{position:relative;padding-right:90px}
+  body.desk.disc #app,body.desk.disc #cab{height:min(800px,calc(100vh - 134px))}
 }
 @media (max-width:999px){#topdisc{display:none}}
 .disc-x{position:absolute;right:10px;top:8px;background:transparent;border:1px solid #5a4b1c;border-radius:10px;color:#ffd54a;font-size:12px;font-weight:700;padding:4px 10px;cursor:pointer}.disc-x:hover{background:#2a2414}
