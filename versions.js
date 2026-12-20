@@ -332,8 +332,6 @@ const V1F = [
   { id: 'v1near', t: 'Running out → upgrade in Profile', d: '8 of 10 check-ins used', k: 'Upsell', run: () => { sc('v1near'); G.flash('.fit.up'); } },
   { id: 'v1out', t: 'Used up → upgrade on Home', d: '“Don\'t hold back” when check-ins hit zero', k: 'Upsell', run: () => { sc('v1out'); G.flash('.out-c'); } },
   { id: 'v1limit', t: 'Upgrade from a locked venue', d: 'Venue not in your plan → “Upgrade to Premium and check in”, with the price difference', k: 'Upsell', run: () => { sc('v1member'); quiet(); salt(); G.flash('.act'); } },
-  { g: 'Analytics' },
-  { id: 'v1pm', t: 'PM view: funnel & events', d: 'Where this member is in the funnel, tracked events', k: 'All KPIs', run: () => ACT.pmview() },
 ];
 const V2F = [
   { g: 'Own activation' },
@@ -354,8 +352,6 @@ const V2F = [
   { id: 'v2pause', t: 'Pause: 1–3 months', d: 'No charges while paused, ends early any time', k: '1st-month cancels', run: () => { sc('v2member'); S.stack = [{ v: 'manage' }]; render(); ACT.pausesheet(); } },
   { id: 'v2renew', t: 'Renewal: notice 15 days ahead', d: 'Renew yearly, continue monthly, or don\'t renew', k: 'Renewal rate', run: () => { sc('v2renew'); G.flash('.renew'); } },
   { id: 'v2cancel', t: 'Cancel: the right alternative first', d: 'Reason → pause or other plan → equal-weight confirm, undo', k: '1st-month cancels', run: () => sc('v2cancel') },
-  { g: 'Analytics' },
-  { id: 'v2pm', t: 'PM view: funnel & events', d: 'Where this member is in the funnel, tracked events', k: 'All KPIs', run: () => ACT.pmview() },
 ];
 G.VERS.v1 = { name: 'Main changes', sub: 'Basic version', d: 'One fix per funnel step: sign-up → app → first booking → first visit → second visit, plus support and self-service membership. Paid members, no free trial. Add-ons below switch on extra ideas on top.', scen: V1S, feats: V1F, start: 'v1home' };
 G.VERS.v2 = { name: 'V2', sub: 'Role brief', d: 'Only what the role asks for: own activation with a guided first month in the app, and own membership management — clear, self-service, no dark patterns.', scen: V2S, feats: V2F, start: 'v2home' };
@@ -387,8 +383,6 @@ const XF = [
   { id: 'xwinback', t: 'Win-back before it ends', d: 'A cancelled member gets an offer to stay', k: 'Churn', run: () => { sc('x_winback'); G.flash('.wb'); } },
   { g: 'Growth' },
   { id: 'xref', t: 'Invite a friend', d: '+1 free class for you when a friend joins', k: 'Referral sign-ups', run: () => sc('x_ref') },
-  { g: 'Analytics' },
-  { id: 'xpm', t: 'PM view: funnel & events', d: 'Where this member is in the funnel, tracked events', k: 'All KPIs', run: () => ACT.pmview() },
 ];
 G.VERS.extra = { name: 'Additional features', sub: 'On top of main changes', d: 'Everything from Main changes, plus extra ideas: AI agent, invite a friend, reschedule, “same time next week?”, guided first month, plan fit, win-back, comeback push.', scen: XS, feats: XF, start: 'v1home' };
 
