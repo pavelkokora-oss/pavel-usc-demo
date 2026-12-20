@@ -441,7 +441,7 @@ HOOKS.after.push(() => {
   let f = $('#demo-fab'); if (!f) { $('#app').insertAdjacentHTML('beforeend', `<button id="demo-fab" data-a="scen" aria-label="Demo scenarios">Demo</button>`); f = $('#demo-fab'); }
   f.hidden = !!S.fabOff;
 });
-const prevReset = ACT.dreset; ACT.dreset = () => { try { localStorage.removeItem(EVK); localStorage.removeItem('uscdemo.scen'); } catch {} prevReset(); };
+const prevReset = ACT.dreset; ACT.dreset = () => { try { localStorage.removeItem(EVK); localStorage.removeItem('uscdemo.scen'); localStorage.removeItem('uscdemo.disc'); } catch {} prevReset(); };
 const fromHash = () => { const m = location.hash.match(/demo=(\w+)/); if (m && scenById(m[1])) { setScenario(m[1]); try { history.replaceState(null, '', location.pathname + location.search); } catch {} } };
 setTimeout(fromHash, 0); addEventListener('hashchange', fromHash);
 
@@ -579,7 +579,6 @@ function cabHTML() {
   const vv = curVer(), groups = groupsOf(vv.scen), FEATS = vv.feats;
   let n = 0;
   return `<header class="cab-h"><span class="logo usc-l">USC</span><div><b>USC demo × Pavel</b><small>Onboarding & Activation · pick a version, then a scenario or a feature</small></div></header>
-    <div class="cab-disc"><b>Disclaimer</b><p>There are a lot of changes here, but we won\'t ship them all at once. Each one goes out on its own as an A/B test with split traffic, so we know exactly which feature moved which metric — and we cut what doesn\'t work.</p></div>
     <section class="cab-s"><h3>Version</h3>${verTabs()}</section>
     ${vv.only ? '' : `<section class="cab-s"><h3>Member journey</h3>${groups.map(g => `<div class="cab-g"><small>${g.g}</small><div class="cab-chips">${g.items.map(x => x.push ? `<button class="cab-chip pz${S.cabPush === x.id ? ' on' : ''}" data-a="cabpush" data-id="${x.id}" title="${esc(x.s)}">🔔 ${x.t}</button>` : `<button class="cab-chip${S.scenId === x.id && !S.cabPush ? ' on' : ''}" data-a="cabscen" data-id="${x.id}" title="${esc(x.s)}">${x.t}</button>`).join('')}</div>${pzBox(g.items)}</div>`).join('')}</section>`}
     <section class="cab-s">${vv.only ? '' : `<h3>What we added <span>${FEATS.filter(f => f.id).length}</span></h3>`}${vv.only ? '' : `<p class="cab-fl">Grouped by the funnel step they work on. <em>Yellow tag</em> = the metric each one moves. Click a feature to see it in the app.</p>`}${FEATS.map(f => f.g ? `<small class="cab-fg">${f.g}</small>` : `<button class="cab-f${S.cabFeat === f.id ? ' on' : ''}" data-a="cabfeat" data-id="${f.id}"><i>${++n}</i><span><b>${f.t}</b><small>${f.d}</small></span><em>${f.k}</em></button>`).join('')}${vv.tail || ''}</section>
@@ -589,10 +588,14 @@ function cabHTML() {
 function renderCab() {
   document.body.classList.toggle('desk', DESK.matches);
   let el = $('#cab');
+  let td = $('#topdisc'); if (!td) { document.body.insertAdjacentHTML('afterbegin', `<div id="topdisc" class="cab-disc"><button class="disc-x" data-a="dischide" aria-label="Hide disclaimer">Hide ✕</button><b>Disclaimer</b><p>There are a lot of changes here, but we won\'t ship them all at once. Each one goes out on its own as an A/B test with split traffic, so we know exactly which feature moved which metric — and we cut what doesn\'t work.</p></div>`); td = $('#topdisc'); }
+  let off = false; try { off = localStorage.getItem('uscdemo.disc') === 'off'; } catch {}
+  td.hidden = !DESK.matches || off; document.body.classList.toggle('disc', !td.hidden);
   if (!DESK.matches) { if (el) el.hidden = true; return; }
   if (!el) { document.body.insertAdjacentHTML('beforeend', '<aside id="cab" aria-label="Demo controls"></aside>'); el = $('#cab'); }
   el.hidden = false; const st = el.scrollTop; el.innerHTML = cabHTML(); el.scrollTop = st;
 }
+ACT.dischide = () => { try { localStorage.setItem('uscdemo.disc', 'off'); } catch {} renderCab(); };
 ACT.cabscen = e => { S.cabFeat = null; setScenario(e.dataset.id); };
 ACT.cabfeat = e => { const f = curVer().feats.find(x => x.id === e.dataset.id); if (!f) return; S.cabFeat = f.id; track('demo_feature_opened', { id: f.id }); S._quiet = true; try { f.run(); } finally { S._quiet = false; } renderCab(); };
 HOOKS.after.push(renderCab);
