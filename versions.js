@@ -15,13 +15,12 @@ const ALLOW = {
   v1: new Set(['expect', 'visited', 'renewal', 'because', 'month', 'outHome', 'upProfile', 'support', 'pushSeries', 'reminders']),
   v2: new Set(['renewal', 'fit', 'checklist', 'habit', 'expect', 'resched', 'reminders']),
 };
-let xs = []; try { xs = JSON.parse(localStorage.getItem('uscdemo.extra') || '[]'); } catch {}
-S.extra = new Set(Array.isArray(xs) ? xs : []);
-const on = k => (ALLOW[S.ver] || ALLOW.full).has(k) || S.extra.has(k);
+ALLOW.extra = new Set([...ALLOW.v1, 'agent', 'ref', 'resched', 'habit', 'checklist', 'fit', 'winback']);
+const on = k => (ALLOW[S.ver] || ALLOW.full).has(k);
 window.PULSO_ALLOW = on;
 let stored = null; try { stored = localStorage.getItem('uscdemo.ver'); } catch {}
 const hadHash = /demo=/.test(location.hash);
-S.ver = 'v1';
+S.ver = stored === 'extra' ? 'extra' : 'v1';
 
 const member = () => G.member();
 // demo member was renamed Alex → Dima; fix saved states from earlier visits
@@ -369,28 +368,29 @@ G.VERS.full.feats.splice(G.VERS.full.feats.findIndex(f => f.g === 'Habit & gamif
   { id: 'fpsecond', t: 'Pushes day 1–30 for the second visit', d: 'Day 1, 3, 7, 14, 30 after the first class — stop once the 2nd is booked', k: '2nd visit ≤ 30d', run: () => showLock(['second', 's3', 's7', 's14', 's30'], 'only until the second class is booked') },
   { id: 'fpcomeback', t: 'Comeback after 10 days', d: 'A spot in a class that fits you', k: 'Retention', run: () => showLock(['comeback']) });
 
-/* ================= additional features on top of the main changes ================= */
-const xme = (id, t, me, post) => { const it = { id, t, s: t, vers: ['v1'], me, post }; G.XSCEN.push(it); G.CUSTOM[id] = it; };
-xme('x_ref', 'Invite a friend', H => H.memNow({ checkins: H.thisMonthVisits(4), bonus: 1, refs: [{ name: 'Maria', status: 'joined', at: ago(3) }, { name: 'Jordi', status: 'invited', at: ago(1) }] }), () => { S.tab = 'profile'; setTimeout(() => openSheet({ v: 'ref' }), 50); });
-xme('x_winback', 'Cancelled, ends in 3 days', H => { const r = addDays(today0(), 3); return H.memberAcct({ start: ymd(H.addMonths(r, -4)), cancelAt: ymd(r), checkins: [H.visit(20, 1), H.visit(12, 3), H.visit(5, 7)] }); });
-const EXTRAS = [
-  { id: 'agent', t: 'AI agent tab — text and voice', d: 'Say what you feel like, get bookable classes', k: 'First booking', run: () => { sc('v1home'); S.tab = 'agent'; render(); } },
-  { id: 'ref', t: 'Invite a friend', d: '+1 free class for you when a friend joins', k: 'Referral sign-ups', run: () => sc('x_ref') },
-  { id: 'resched', t: 'Reschedule instead of no-show', d: 'Move a booking in one tap; cancel offers other times first', k: 'Show-up rate', run: () => { sc('v1booked'); const b = F.upcoming()[0]; if (b) { G.toItem(b.key); ACT.resched({ dataset: { key: b.key } }); } } },
-  { id: 'habit', t: '“Same time next week?”', d: 'One-tap rebooking of the slot you just did', k: '2nd visit ≤ 30d', run: () => { sc('v1after2'); quiet(); G.flash('.habit'); } },
-  { id: 'checklist', t: 'Guided first month on Home', d: 'Checklist: app, booking, visit, 2nd visit, new activity', k: '2nd visit ≤ 30d', run: () => { sc('v1home'); G.flash('.fm'); } },
-  { id: 'fit', t: 'Plan fit on the membership card', d: 'Usage vs plan: is a cheaper or bigger plan better for you', k: '1st-month cancels', run: () => { sc('v1member'); G.flash('.mcard2', 'start'); } },
-  { id: 'winback', t: 'Win-back before it ends', d: 'A cancelled member gets an offer to stay', k: 'Churn', run: () => { sc('x_winback'); G.flash('.wb'); } },
-  { id: 'comeback', t: 'Comeback push after 10 days', d: 'A spot in a class that fits you, on the lock screen', k: 'Retention', push: true, run: () => showLock(['comeback']) },
+/* ================= additional features: a second version on top of the main changes ================= */
+G.XSCEN.forEach(x => { if (x.vers.includes('v1')) x.vers.push('extra'); });
+const xme = (id, t, sub, me, post) => { const it = { id, t, s: sub, vers: ['extra'], me, post }; G.XSCEN.push(it); G.CUSTOM[id] = it; return it; };
+const xref = xme('x_ref', 'Friend joined', 'Invite a friend → +1 free class', H => H.memNow({ checkins: H.thisMonthVisits(4), bonus: 1, refs: [{ name: 'Maria', status: 'joined', at: ago(3) }, { name: 'Jordi', status: 'invited', at: ago(1) }] }), () => { S.tab = 'profile'; setTimeout(() => openSheet({ v: 'ref' }), 50); });
+const xwb = xme('x_winback', 'Cancelled, ends in 3 days', 'Win-back offer to stay', H => { const r = addDays(today0(), 3); return H.memberAcct({ start: ymd(H.addMonths(r, -4)), cancelAt: ymd(r), checkins: [H.visit(20, 1), H.visit(12, 3), H.visit(5, 7)] }); });
+const XS = [...V1S, { g: 'Growth & win-back' }, xref, xwb];
+const XF = [
+  { g: 'First booking' },
+  { id: 'xagent', t: 'AI agent tab — text and voice', d: 'Say what you feel like, get bookable classes', k: 'First booking', run: () => { sc('v1home'); S.tab = 'agent'; render(); } },
+  { id: 'xchecklist', t: 'Guided first month on Home', d: 'Checklist: app, booking, visit, 2nd visit, new activity', k: '2nd visit ≤ 30d', run: () => { sc('v1home'); G.flash('.fm'); } },
+  { g: 'Show-up & second visit' },
+  { id: 'xresched', t: 'Reschedule instead of no-show', d: 'Move a booking in one tap; cancel offers other times first', k: 'Show-up rate', run: () => { sc('v1booked'); const b = F.upcoming()[0]; if (b) { G.toItem(b.key); ACT.resched({ dataset: { key: b.key } }); } } },
+  { id: 'xhabit', t: '“Same time next week?”', d: 'One-tap rebooking of the slot you just did', k: '2nd visit ≤ 30d', run: () => { sc('v1after2'); quiet(); G.flash('.habit'); } },
+  { id: 'xcomeback', t: 'Comeback push after 10 days', d: 'A spot in a class that fits you, on the lock screen', k: 'Retention', run: () => showLock(['comeback']) },
+  { g: 'Membership' },
+  { id: 'xfit', t: 'Plan fit on the membership card', d: 'Usage vs plan: is a cheaper or bigger plan better for you', k: '1st-month cancels', run: () => { sc('v1member'); G.flash('.mcard2', 'start'); } },
+  { id: 'xwinback', t: 'Win-back before it ends', d: 'A cancelled member gets an offer to stay', k: 'Churn', run: () => { sc('x_winback'); G.flash('.wb'); } },
+  { g: 'Growth' },
+  { id: 'xref', t: 'Invite a friend', d: '+1 free class for you when a friend joins', k: 'Referral sign-ups', run: () => sc('x_ref') },
+  { g: 'Analytics' },
+  { id: 'xpm', t: 'PM view: funnel & events', d: 'Where this member is in the funnel, tracked events', k: 'All KPIs', run: () => ACT.pmview() },
 ];
-const saveX = () => { try { localStorage.setItem('uscdemo.extra', JSON.stringify([...S.extra])); } catch {} };
-window.USC_EXTRAS_ON = () => EXTRAS.filter(x => !x.push && S.extra.has(x.id)).map(x => x.t).join(', ');
-window.USC_EXTRAS_HTML = () => `<section class="cab-s"><h3>Additional features <span>${EXTRAS.length}</span></h3><p class="cab-fl">Off by default. Click to switch one on and see it in the app; click again to switch it off.</p>${EXTRAS.map(x => { const o = x.push ? S.cabFeat === 'x_' + x.id : S.extra.has(x.id); return `<button class="cab-f cab-x${o ? ' on' : ''}" data-a="xtoggle" data-id="${x.id}"><i>${x.push ? '🔔' : o ? '✓' : '+'}</i><span><b>${x.t}</b><small>${x.d}</small></span><em>${x.k}</em></button>`; }).join('')}</section>`;
-ACT.xtoggle = e => { const x = EXTRAS.find(y => y.id === e.dataset.id); if (!x) return;
-  if (!x.push && S.extra.has(x.id)) { S.extra.delete(x.id); saveX(); G.track('demo_extra_off', { id: x.id }); if (x.id === 'agent' && S.tab === 'agent') S.tab = 'home'; S.cabFeat = null; S.sheet = null; render(); return; }
-  if (!x.push) { S.extra.add(x.id); saveX(); } G.track('demo_extra_on', { id: x.id }); S.cabFeat = 'x_' + x.id; S._quiet = true; try { x.run(); } finally { S._quiet = false; } render(); };
-const prevScen = SHEETS.scen;
-SHEETS.scen = () => prevScen().replace('<button class="lnk c" data-a="fabhide">', `<h2 class="fh">Additional features</h2>${EXTRAS.map(x => `<button class="scn" data-a="xtoggle" data-id="${x.id}"><span><b>${x.push ? '🔔' : S.extra.has(x.id) ? '✓' : '+'} ${x.t}</b><small>${x.d}</small></span>${ui('chev', 18)}</button>`).join('')}<button class="lnk c" data-a="fabhide">`);
+G.VERS.extra = { name: 'Additional features', sub: 'On top of main changes', d: 'Everything from Main changes, plus extra ideas: AI agent, invite a friend, reschedule, “same time next week?”, guided first month, plan fit, win-back, comeback push.', scen: XS, feats: XF, start: 'v1home' };
 
 /* ================= onboarding: demo notes on when it opens and where answers go ================= */
 const prevOnb = VIEWS.onb;
