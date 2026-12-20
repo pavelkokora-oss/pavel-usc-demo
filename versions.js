@@ -353,7 +353,7 @@ const V2F = [
   { id: 'v2renew', t: 'Renewal: notice 15 days ahead', d: 'Renew yearly, continue monthly, or don\'t renew', k: 'Renewal rate', run: () => { sc('v2renew'); G.flash('.renew'); } },
   { id: 'v2cancel', t: 'Cancel: the right alternative first', d: 'Reason → pause or other plan → equal-weight confirm, undo', k: '1st-month cancels', run: () => sc('v2cancel') },
 ];
-G.VERS.v1 = { name: 'Main changes', sub: '', d: 'One fix per funnel step: sign-up → app → first booking → first visit → second visit, plus support and self-service membership. Paid members, no free trial. Add-ons below switch on extra ideas on top.', scen: V1S, feats: V1F, start: 'v1home' };
+G.VERS.v1 = { name: 'Main changes', sub: '', d: 'One fix per funnel step: sign-up → app → first booking → first visit → second visit, plus support and self-service membership. Paid members, no free trial.', scen: V1S, feats: V1F, start: 'v1home' };
 G.VERS.v2 = { name: 'V2', sub: 'Role brief', d: 'Only what the role asks for: own activation with a guided first month in the app, and own membership management — clear, self-service, no dark patterns.', scen: V2S, feats: V2F, start: 'v2home' };
 G.VERS.full.start = 'onboarded';
 G.VERS.full.feats.splice(G.VERS.full.feats.findIndex(f => f.g === 'Habit & gamification'), 0,
