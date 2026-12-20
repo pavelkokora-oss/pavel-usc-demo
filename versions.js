@@ -371,20 +371,12 @@ const xref = xme('x_ref', 'Friend joined', 'Invite a friend → +1 free class', 
 const xwb = xme('x_winback', 'Cancelled, ends in 3 days', 'Win-back offer to stay', H => { const r = addDays(today0(), 3); return H.memberAcct({ start: ymd(H.addMonths(r, -4)), cancelAt: ymd(r), checkins: [H.visit(20, 1), H.visit(12, 3), H.visit(5, 7)] }); });
 const XS = [...V1S, { g: 'Growth & win-back' }, xref, xwb];
 const XF = [
-  { g: 'First booking' },
-  { id: 'xagent', t: 'AI agent tab — text and voice', d: 'Say what you feel like, get bookable classes', k: 'First booking', run: () => { sc('v1home'); S.tab = 'agent'; render(); } },
-  { id: 'xchecklist', t: 'Guided first month on Home', d: 'Checklist: app, booking, visit, 2nd visit, new activity', k: '2nd visit ≤ 30d', run: () => { sc('v1home'); G.flash('.fm'); } },
-  { g: 'Show-up & second visit' },
-  { id: 'xresched', t: 'Reschedule instead of no-show', d: 'Move a booking in one tap; cancel offers other times first', k: 'Show-up rate', run: () => { sc('v1booked'); const b = F.upcoming()[0]; if (b) { G.toItem(b.key); ACT.resched({ dataset: { key: b.key } }); } } },
-  { id: 'xhabit', t: '“Same time next week?”', d: 'One-tap rebooking of the slot you just did', k: '2nd visit ≤ 30d', run: () => { sc('v1after2'); quiet(); G.flash('.habit'); } },
-  { id: 'xcomeback', t: 'Comeback push after 10 days', d: 'A spot in a class that fits you, on the lock screen', k: 'Retention', run: () => showLock(['comeback']) },
-  { g: 'Membership' },
-  { id: 'xfit', t: 'Plan fit on the membership card', d: 'Usage vs plan: is a cheaper or bigger plan better for you', k: '1st-month cancels', run: () => { sc('v1member'); G.flash('.mcard2', 'start'); } },
-  { id: 'xwinback', t: 'Win-back before it ends', d: 'A cancelled member gets an offer to stay', k: 'Churn', run: () => { sc('x_winback'); G.flash('.wb'); } },
-  { g: 'Growth' },
   { id: 'xref', t: 'Invite a friend', d: '+1 free class for you when a friend joins', k: 'Referral sign-ups', run: () => sc('x_ref') },
+  { id: 'xwinback', t: 'Win-back before it ends', d: 'A cancelled member gets an offer to stay', k: 'Churn', run: () => { sc('x_winback'); G.flash('.wb'); } },
+  { id: 'xagent', t: 'Agent tab', d: 'Say what you feel like, get bookable classes — text or voice', k: 'First booking', run: () => { sc('v1home'); S.tab = 'agent'; render(); } },
+  { id: 'xhabit', t: '“Same time next week?”', d: 'One-tap rebooking of the slot you just did', k: '2nd visit ≤ 30d', run: () => { sc('v1after2'); quiet(); G.flash('.habit'); } },
 ];
-G.VERS.extra = { name: 'Additional features', sub: 'Invite a friend, win-back, agent tab & more', d: '', scen: XS, feats: XF, start: 'v1home' };
+G.VERS.extra = { name: 'Additional features', sub: '', d: '', only: true, scen: XS, feats: XF, start: 'v1home' };
 
 /* ================= onboarding: demo notes on when it opens and where answers go ================= */
 const prevOnb = VIEWS.onb;
