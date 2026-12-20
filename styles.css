@@ -615,3 +615,6 @@ body.desk .fl{top:22px}body.desk .fl.l{left:20px}body.desk .fl.r{right:20px}
 .cab-other{margin-top:16px;padding:12px 14px;border-radius:14px;background:#1d1a0f;border:1px solid #5a4b1c}
 .cab-other b{color:#ffd54a;font-size:13.5px}.cab-other p{margin:4px 0 0;font-size:13px;color:#e6dcc0;line-height:1.4}
 .cab-other img{display:block;width:100%;margin:8px 0 6px;border-radius:10px;background:#fff}
+.cab-disc{margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#1d1a0f;border:1px dashed #8a7428}
+.cab-disc b{color:#ffd54a;font-size:12px;letter-spacing:.06em;text-transform:uppercase}.cab-disc p{margin:4px 0 0;font-size:13px;color:#e6dcc0;line-height:1.4}
+.cab-disc.sh{margin:4px 0 12px}

@@ -430,7 +430,7 @@ function setScenario(id) {
 }
 SHEETS.scen = () => `<header class="bar"><button class="ib" data-a="closesheet" aria-label="Close">${ui('close')}</button><h1>Demo scenarios</h1><div class="rt"></div></header><div class="pg">
   <div class="chipw">${['v1', 'extra'].filter(k => VERS[k]).map(k => `<button class="chip${S.ver === k ? ' on' : ''}" data-a="setver" data-v="${k}">${VERS[k].name}</button>`).join('')}</div>
-  <p class="mut small">${curVer().d ? curVer().d + ' ' : ''}Data is synthetic and stays on this device.</p>
+  <div class="cab-disc sh"><b>Disclaimer</b><p>There are a lot of changes here, but we won\'t ship them all at once. Each one goes out on its own as an A/B test with split traffic, so we know exactly which feature moved which metric — and we cut what doesn\'t work.</p></div><p class="mut small">${curVer().d ? curVer().d + ' ' : ''}Data is synthetic and stays on this device.</p>
   ${curVer().scen.map(x => x.g ? `<h2 class="fh">${x.g}</h2>` : `<button class="scn${x.push ? ' pz' : ''}" data-a="${x.push ? 'cabpush' : 'setscen'}" data-id="${x.id}"><span><b>${x.push ? '🔔 ' : ''}${x.t}</b><small>${x.s}</small></span>${ui('chev', 18)}</button>`).join('')}
   <button class="lnk c" data-a="fabhide">${S.fabOff ? 'Show' : 'Hide'} the Demo button</button></div>`;
 ACT.scen = () => openSheet({ v: 'scen' });
@@ -579,6 +579,7 @@ function cabHTML() {
   const vv = curVer(), groups = groupsOf(vv.scen), FEATS = vv.feats;
   let n = 0;
   return `<header class="cab-h"><span class="logo usc-l">USC</span><div><b>USC demo × Pavel</b><small>Onboarding & Activation · pick a version, then a scenario or a feature</small></div></header>
+    <div class="cab-disc"><b>Disclaimer</b><p>There are a lot of changes here, but we won\'t ship them all at once. Each one goes out on its own as an A/B test with split traffic, so we know exactly which feature moved which metric — and we cut what doesn\'t work.</p></div>
     <section class="cab-s"><h3>Version</h3>${verTabs()}</section>
     ${vv.only ? '' : `<section class="cab-s"><h3>Member journey</h3>${groups.map(g => `<div class="cab-g"><small>${g.g}</small><div class="cab-chips">${g.items.map(x => x.push ? `<button class="cab-chip pz${S.cabPush === x.id ? ' on' : ''}" data-a="cabpush" data-id="${x.id}" title="${esc(x.s)}">🔔 ${x.t}</button>` : `<button class="cab-chip${S.scenId === x.id && !S.cabPush ? ' on' : ''}" data-a="cabscen" data-id="${x.id}" title="${esc(x.s)}">${x.t}</button>`).join('')}</div>${pzBox(g.items)}</div>`).join('')}</section>`}
     <section class="cab-s">${vv.only ? '' : `<h3>What we added <span>${FEATS.filter(f => f.id).length}</span></h3>`}${vv.only ? '' : `<p class="cab-fl">Grouped by the funnel step they work on. <em>Yellow tag</em> = the metric each one moves. Click a feature to see it in the app.</p>`}${FEATS.map(f => f.g ? `<small class="cab-fg">${f.g}</small>` : `<button class="cab-f${S.cabFeat === f.id ? ' on' : ''}" data-a="cabfeat" data-id="${f.id}"><i>${++n}</i><span><b>${f.t}</b><small>${f.d}</small></span><em>${f.k}</em></button>`).join('')}${vv.tail || ''}</section>
