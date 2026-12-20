@@ -588,7 +588,7 @@ function cabHTML() {
 function renderCab() {
   document.body.classList.toggle('desk', DESK.matches);
   let el = $('#cab');
-  let td = $('#topdisc'); if (!td) { document.body.insertAdjacentHTML('afterbegin', `<div id="topdisc" class="cab-disc"><button class="disc-x" data-a="dischide" aria-label="Hide disclaimer">Hide ✕</button><b>Disclaimer</b><p>There are a lot of changes here, but we won\'t ship them all at once. Each one goes out on its own as an A/B test with split traffic, so we know exactly which feature moved which metric — and we cut what doesn\'t work.</p></div>`); td = $('#topdisc'); }
+  let td = $('#topdisc'); if (!td) { document.body.insertAdjacentHTML('afterbegin', `<div id="topdisc" class="cab-disc"><button class="disc-x" data-a="dischide" aria-label="Hide disclaimer">Hide ✕</button><b>Disclaimer</b><p>There are a lot of changes here, but we won\'t ship them all at once. We\'ll set priorities by where it hurts most and roll them out step by step. Each one goes out on its own as an A/B test with split traffic, so we know exactly which feature moved which metric — and we cut what doesn\'t work.</p></div>`); td = $('#topdisc'); }
   let off = false; try { off = localStorage.getItem('uscdemo.disc') === 'off'; } catch {}
   td.hidden = !DESK.matches || off; document.body.classList.toggle('disc', !td.hidden);
   if (!DESK.matches) { if (el) el.hidden = true; return; }
