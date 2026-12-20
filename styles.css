@@ -516,7 +516,7 @@ svg{display:block}
   .cab-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:14px}.cab-foot small{flex-basis:100%;color:var(--mut);font-size:12px}
 }
 /* versions */
-.cab-ver{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#0e1115;border:1px solid #262c34;border-radius:14px;padding:4px}
+.cab-ver{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;background:#0e1115;border:1px solid #262c34;border-radius:14px;padding:4px}
 .cab-ver button{padding:8px 6px;border-radius:10px;text-align:center;color:#dfe4ea;background:transparent;border:0}
 .cab-ver button b{display:block;font-size:15px}.cab-ver button small{display:block;font-size:11.5px;color:var(--mut)}
 .cab-ver button.on{background:#0066d3;color:#fff}.cab-ver button.on small{color:#d6e7fb}
