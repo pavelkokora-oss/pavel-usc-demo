@@ -430,7 +430,7 @@ function setScenario(id) {
 }
 SHEETS.scen = () => `<header class="bar"><button class="ib" data-a="closesheet" aria-label="Close">${ui('close')}</button><h1>Demo scenarios</h1><div class="rt"></div></header><div class="pg">
   <div class="chipw">${['v1', 'extra'].filter(k => VERS[k]).map(k => `<button class="chip${S.ver === k ? ' on' : ''}" data-a="setver" data-v="${k}">${VERS[k].name}</button>`).join('')}</div>
-  <div class="cab-disc sh"><b>Disclaimer</b><p>There are a lot of changes here, but we won\'t ship them all at once. Each one goes out on its own as an A/B test with split traffic, so we know exactly which feature moved which metric — and we cut what doesn\'t work.</p></div><p class="mut small">${curVer().d ? curVer().d + ' ' : ''}Data is synthetic and stays on this device.</p>
+  <p class="mut small">${curVer().d ? curVer().d + ' ' : ''}Data is synthetic and stays on this device.</p>
   ${curVer().scen.map(x => x.g ? `<h2 class="fh">${x.g}</h2>` : `<button class="scn${x.push ? ' pz' : ''}" data-a="${x.push ? 'cabpush' : 'setscen'}" data-id="${x.id}"><span><b>${x.push ? '🔔 ' : ''}${x.t}</b><small>${x.s}</small></span>${ui('chev', 18)}</button>`).join('')}
   <button class="lnk c" data-a="fabhide">${S.fabOff ? 'Show' : 'Hide'} the Demo button</button></div>`;
 ACT.scen = () => openSheet({ v: 'scen' });
