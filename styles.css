@@ -610,3 +610,7 @@ body.desk .fl{top:22px}body.desk .fl.l{left:20px}body.desk .fl.r{right:20px}
 /* centre icons in floating round buttons; keep the heart icon at 20px on cover images */
 .ib.fl{display:grid;place-items:center}
 .ph .fav svg{width:20px;height:20px}
+
+.cab-more{margin:10px 4px 0;color:var(--mut);font-size:13.5px;font-style:italic}
+.cab-other{margin-top:16px;padding:12px 14px;border-radius:14px;background:#1d1a0f;border:1px solid #5a4b1c}
+.cab-other b{color:#ffd54a;font-size:13.5px}.cab-other p{margin:4px 0 0;font-size:13px;color:#e6dcc0;line-height:1.4}

@@ -376,7 +376,7 @@ const XF = [
   { id: 'xagent', t: 'Agent tab', d: 'Say what you feel like, get bookable classes — text or voice', k: 'First booking', run: () => { sc('v1home'); S.tab = 'agent'; render(); } },
   { id: 'xhabit', t: '“Same time next week?”', d: 'One-tap rebooking of the slot you just did', k: '2nd visit ≤ 30d', run: () => { sc('v1after2'); quiet(); G.flash('.habit'); } },
 ];
-G.VERS.extra = { name: 'Additional features', sub: '', d: '', only: true, scen: XS, feats: XF, start: 'v1home' };
+G.VERS.extra = { name: 'Additional features', sub: '', d: '', only: true, tail: '<p class="cab-more">…and much more</p><div class="cab-other"><b>Other changes</b><p>Trustpilot: 4,194 reviews, rating 3.2. A huge base of ready feedback to improve the whole product: support, cancellation, pause, check-in.</p></div>', scen: XS, feats: XF, start: 'v1home' };
 
 /* ================= onboarding: demo notes on when it opens and where answers go ================= */
 const prevOnb = VIEWS.onb;
