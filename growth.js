@@ -1,4 +1,4 @@
-// Pulso — growth layer for the Onboarding & Activation pitch:
+// USC — growth layer for the Onboarding & Activation pitch:
 // first-month checklist, web→app handoff, what to expect, reschedule instead of no-show,
 // membership management (upsell, downsell, pause, cancel with a retention offer, win-back, renewal),
 // scenario switcher for demos and a PM view with the tracked funnel events.
@@ -168,7 +168,7 @@ VIEWS.cancel = () => {
   const cx = S.cx || (S.cx = { step: 1 }), me = S.me, r = renewInfo();
   const bar = backBar('Cancel membership', 'cxback');
   const prog = `<div class="prog cx"><i style="width:${cx.step / 3 * 100}%"></i></div>`;
-  if (cx.step === 1) return `${bar}${prog}<div class="pg"><h1 class="ttl">We're sorry to see you go</h1><p class="mut">Why do you want to cancel? It helps us suggest the right option — or improve Pulso.</p>
+  if (cx.step === 1) return `${bar}${prog}<div class="pg"><h1 class="ttl">We're sorry to see you go</h1><p class="mut">Why do you want to cancel? It helps us suggest the right option — or improve USC.</p>
     <div class="otl">${REASONS.map(x => `<button class="ot${cx.reason === x.id ? ' on' : ''}" data-a="cxreason" data-r="${x.id}"><span class="ol"><b>${x.label}</b></span><i class="ock">${ui('check', 14)}</i></button>`).join('')}</div>
     <footer class="onb-f in"><button class="btn wide" data-a="cxnext" ${cx.reason ? '' : 'disabled'}>Continue</button><button class="lnk c" data-a="cxkeep">Keep my membership</button></footer></div>`;
   if (cx.step === 2) { const o = offerFor(cx.reason);
@@ -181,7 +181,7 @@ VIEWS.cancel = () => {
       <div class="kv"><span>Your access ends</span><span>${dmy(r.date)}</span></div><div class="kv"><span>Charges after that</span><span>None</span></div>
       <h2 class="fh">What you'll lose</h2><ul class="lose">${p.checkins - u.total > 0 ? `<li>${p.checkins - u.total} unused check-ins this month</li>` : ''}${on('loyalty') && F.loyalty().prog ? `<li>Your progress to a free class: ${F.loyalty().prog}/${F.LOY} visits ${F.flame(16)}</li>` : ''}${p.plus ? `<li>${p.plus} Plus visits a month</li>` : ''}<li>Access to ${p.venues} venues</li></ul>
       <div class="btn2 col"><button class="btn wide" data-a="cxkeep">Keep my membership</button><button class="btn ghost wide danger" data-a="cxconfirm">Cancel membership</button></div></div>`; }
-  return `<div class="gate"><span class="okc grey">${ui('check', 44)}</span><h2>Your membership is cancelled</h2><p>You can keep using Pulso until ${dmy(parseYmd(me.cancelAt))}. We've sent a confirmation email.</p><button class="btn" data-a="undocancel2">Undo cancellation</button><button class="btn ghost" data-a="cxdone">Back to profile</button></div>`;
+  return `<div class="gate"><span class="okc grey">${ui('check', 44)}</span><h2>Your membership is cancelled</h2><p>You can keep using USC until ${dmy(parseYmd(me.cancelAt))}. We've sent a confirmation email.</p><button class="btn" data-a="undocancel2">Undo cancellation</button><button class="btn ghost" data-a="cxdone">Back to profile</button></div>`;
 };
 ACT.cancelflow = () => { S.cx = { step: 1 }; track('cancel_started'); push({ v: 'cancel' }); };
 ACT.cxreason = e => { S.cx.reason = e.dataset.r; render(); };
@@ -261,16 +261,16 @@ const isApp = () => matchMedia('(display-mode: standalone)').matches || navigato
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
 SHEETS.handoff = () => { const b = S.me && F.upcoming()[0], x = b && findItem(b.key);
   return `<header class="bar"><button class="ib" data-a="closesheet" aria-label="Close">${ui('close')}</button><h1>Get the app</h1><div class="rt"></div></header><div class="pg">
-    <div class="ho-art">${ui('qr', 56)}</div><h2 class="ttl c">You're already signed in</h2><p class="mut c">Open Pulso on your phone — no password needed. Check-in, reminders and your bookings live there.</p>
+    <div class="ho-art">${ui('qr', 56)}</div><h2 class="ttl c">You're already signed in</h2><p class="mut c">Open USC on your phone — no password needed. Check-in, reminders and your bookings live there.</p>
     ${x ? `<div class="ho-cls"><small>Waiting for you in the app</small><div class="fyr"><div class="th">${A.cover(x.v.art, hash(x.c.name) % 3)}</div><div><b>${esc(x.c.name)}</b><p class="mut">${cap(F.dayWord(x.d))} · ${toHM(x.start)} · ${esc(x.v.name)}</p></div></div></div>` : ''}
-    <button class="btn wide" data-a="openapp">Open the Pulso app</button><button class="btn ghost wide" data-a="toast" data-t="Demo: a sign-in link would be texted to your phone">Text me a sign-in link</button><button class="btn ghost wide" data-a="toast" data-t="Demo: your check-in pass would be added to Apple Wallet">Add check-in pass to Wallet</button>
+    <button class="btn wide" data-a="openapp">Open the USC app</button><button class="btn ghost wide" data-a="toast" data-t="Demo: a sign-in link would be texted to your phone">Text me a sign-in link</button><button class="btn ghost wide" data-a="toast" data-t="Demo: your check-in pass would be added to Apple Wallet">Add check-in pass to Wallet</button>
     ${!isApp() && isIOS ? `<p class="mut small c" style="margin-top:12px">To install this demo: tap Share, then “Add to Home Screen”.</p>` : ''}</div>`; };
 ACT.handoff = () => { track('app_handoff_shown'); openSheet({ v: 'handoff' }); };
 ACT.openapp = () => { if (S.me) { S.me.app = true; saveMe(); } track('app_install', { via: 'deep_link', signed_in: !!S.me }); S.sheet = null; render(); toast(`Opened in the app${S.me ? ` — signed in as ${S.me.first}` : ''}`); };
 wrap('trialgo', null, () => { if (S.me && !S.me.app) setTimeout(() => { if (!S.sheet) ACT.handoff(); }, 900); });
 const prevWelcome = VIEWS.welcome;
 VIEWS.welcome = t => { const r = F.recs(3);
-  return `<div class="pg wel2"><span class="okc">${ui('check', 40)}</span><h1 class="ttl">Welcome to Pulso, ${esc(S.me.first)}!</h1><p class="mut">Your ${plan(S.me.plan).id} membership is active from ${dmy(parseYmd(S.me.start))}.</p>
+  return `<div class="pg wel2"><span class="okc">${ui('check', 40)}</span><h1 class="ttl">Welcome to USC, ${esc(S.me.first)}!</h1><p class="mut">Your ${plan(S.me.plan).id} membership is active from ${dmy(parseYmd(S.me.start))}.</p>
     ${r.length ? `<h2 class="fh">Book your first class now</h2><p class="mut small">Picked for your interests and schedule.</p>${r.map(x => `<div class="agi"><div class="th" data-a="item" data-key="${esc(x.key)}">${A.cover(x.v.art, hash(x.c.name) % 3)}</div><div data-a="item" data-key="${esc(x.key)}"><b>${esc(x.c.name)}</b><p>${cap(F.dayWord(x.d))} · ${toHM(x.start)}</p><p class="mut">${esc(x.v.name)}</p></div><button class="btn sm" data-a="book" data-key="${esc(x.key)}">Book</button></div>`).join('')}` : ''}
     <button class="btn ghost wide" data-a="done" data-tab="home" style="margin-top:16px">Go to home</button></div>`; };
 HOOKS.after.push(() => { if (S.me && !S.me.app && isApp()) { S.me.app = true; saveMe(); track('app_install', { via: 'standalone' }); } });
@@ -470,7 +470,7 @@ ACT.evclear = () => { EV = []; try { localStorage.removeItem(EVK); } catch {} re
 /* ================= invite a friend ================= */
 const REF_MAX = 5, FRIENDS = ['Maria', 'Jordi', 'Lucía', 'Pablo', 'Nuria', 'Marc', 'Laia'];
 function earned() { return (S.me?.refs || []).filter(x => x.status === 'joined').length; }
-const refCode = () => S.me ? `${(S.me.first.toUpperCase().normalize('NFD').replace(/[^A-Z]/g, '').slice(0, 6) || 'PULSO')}-${(hash(S.me.email) % 1679616).toString(36).toUpperCase().padStart(4, '0')}` : '';
+const refCode = () => S.me ? `${(S.me.first.toUpperCase().normalize('NFD').replace(/[^A-Z]/g, '').slice(0, 6) || 'USC')}-${(hash(S.me.email) % 1679616).toString(36).toUpperCase().padStart(4, '0')}` : '';
 const refLink = () => `${location.origin}${location.pathname}?ref=${refCode()}`;
 SCEN.push({ g: 'Referral' }, { id: 'referral', t: 'Invite friends', s: '1 friend joined → +1 free class, share link' });
 SHEETS.ref = () => {
@@ -478,10 +478,10 @@ SHEETS.ref = () => {
   const list = S.me.refs || [], n = earned();
   return `<header class="bar"><button class="ib" data-a="closesheet" aria-label="Close">${ui('close')}</button><h1>Invite friends</h1><div class="rt"></div></header><div class="pg">
     <div class="gift-hero">${ui('gift', 56)}</div><h2 class="ttl c">Invite a friend,<br>get a free class</h2>
-    <p class="mut c">When a friend you invite becomes a Pulso member, you get +1 free class. It doesn't use a check-in.</p>
+    <p class="mut c">When a friend you invite becomes a USC member, you get +1 free class. It doesn't use a check-in.</p>
     <div class="ref-code"><div><small>Your code</small><b>${refCode()}</b></div><button class="btn ghost sm" data-a="refcopy">Copy</button></div>
     <button class="btn wide" data-a="refshare">${ui('share', 18)} Share invite link</button>
-    <ol class="ref-steps"><li><i>1</i><span>Send your link or code to a friend</span></li><li><i>2</i><span>They join Pulso with any membership</span></li><li><i>3</i><span>You get +1 free class — book any class with it</span></li></ol>
+    <ol class="ref-steps"><li><i>1</i><span>Send your link or code to a friend</span></li><li><i>2</i><span>They join USC with any membership</span></li><li><i>3</i><span>You get +1 free class — book any class with it</span></li></ol>
     <div class="ref-p"><div class="sh"><b>Your free classes from invites</b><span class="mut small">${n} of ${REF_MAX} this year</span></div><div class="meter sm"><i style="width:${n / REF_MAX * 100}%"></i></div></div>
     ${list.length ? `<h2 class="fh">Your invites</h2>${list.slice().reverse().map(x => `<div class="ref-r"><span class="av sm">${esc(x.name[0])}</span><span><b>${esc(x.name)}</b><small>${x.status === 'joined' ? `Joined ${dmy(parseYmd(x.at))}` : `Invited ${dmy(parseYmd(x.at))} · not joined yet`}</small></span>${x.status === 'joined' ? `<em class="ok">+1 class</em>` : `<em class="mut">Pending</em>`}</div>`).join('')}` : ''}
     <button class="lnk c" data-a="refsim">Demo: simulate a friend joining</button>
@@ -491,9 +491,9 @@ ACT.refopen = () => { track('referral_opened', { source: topView().v }); openShe
 const copy = (t, msg) => { try { navigator.clipboard.writeText(t).then(() => toast(msg), () => toast(t)); } catch { toast(t); } };
 ACT.refcopy = () => { copy(refCode(), 'Code copied'); track('referral_shared', { via: 'code' }); };
 ACT.refshare = () => {
-  const url = refLink(), text = `I work out with Pulso — gyms, yoga, pools and spas across Barcelona with one membership. Join with my link: ${url}`;
+  const url = refLink(), text = `I work out with USC — gyms, yoga, pools and spas across Barcelona with one membership. Join with my link: ${url}`;
   track('referral_shared', { via: navigator.share ? 'share_sheet' : 'copy' });
-  if (navigator.share) navigator.share({ title: 'Join me on Pulso', text, url }).catch(() => {}); else copy(url, 'Invite link copied');
+  if (navigator.share) navigator.share({ title: 'Join me on USC', text, url }).catch(() => {}); else copy(url, 'Invite link copied');
 };
 ACT.refsim = () => {
   if (earned() >= REF_MAX) return toast(`You've reached ${REF_MAX} free classes this year`);
@@ -502,14 +502,14 @@ ACT.refsim = () => {
   if (pend) Object.assign(pend, { status: 'joined', at: ymd(today0()) }); else list.push({ name, status: 'joined', at: ymd(today0()) });
   S.me.bonus = (S.me.bonus || 0) + 1; saveMe(); track('referral_converted', { n: earned() });
   renderSheet(); render();
-  setTimeout(() => F.sendPush({ title: `${name} joined Pulso!`, body: 'Thanks for the invite — your free class is ready. Book any class, it won\'t use a check-in.', tab: 'home' }), 600);
+  setTimeout(() => F.sendPush({ title: `${name} joined USC!`, body: 'Thanks for the invite — your free class is ready. Book any class, it won\'t use a check-in.', tab: 'home' }), 600);
 };
 ACT.refhide = () => { S.me.refHide = true; saveMe(); render(); };
 const prevPromo = ACT.promo;
 ACT.promo = e => { const v = ($('#su-promo')?.value || '').trim().toUpperCase(); if (/^[A-Z]{1,6}-[A-Z0-9]{4}$/.test(v)) { S.draft.ref = v; track('referral_code_entered', { code: v }); toast('Code applied — your friend will get a free class when you join'); } else if (v) toast('This code isn\'t valid'); else prevPromo(e); };
 function refCard() {
   if (!on('ref') || !S.me || S.me.refHide || !F.attended().length || earned() >= REF_MAX) return '';
-  return `<section class="ref-c"><div class="gift-i">${ui('gift', 24)}</div><div><b>Invite a friend, get a free class</b><p>When a friend joins Pulso with your link, you get +1 class on us.</p><button class="btn sm" data-a="refopen">Invite friends</button></div><button class="ib sm x" data-a="refhide" aria-label="Dismiss">${ui('close', 16)}</button></section>`;
+  return `<section class="ref-c"><div class="gift-i">${ui('gift', 24)}</div><div><b>Invite a friend, get a free class</b><p>When a friend joins USC with your link, you get +1 class on us.</p><button class="btn sm" data-a="refopen">Invite friends</button></div><button class="ib sm x" data-a="refhide" aria-label="Dismiss">${ui('close', 16)}</button></section>`;
 }
 const prevHome2 = VIEWS.home;
 VIEWS.home = t => { const h = prevHome2(t), c = refCard(), a = '<section class="sec"><div class="sh"><h2>Trending in Barcelona</h2>'; return c ? h.replace(a, c + a) : h; };
@@ -604,5 +604,5 @@ api.G = { VERS, CUSTOM, XSCEN, setScenario, scenById, track, flash, toItem, noCe
 DESK.addEventListener?.('change', () => render());
 document.addEventListener('click', () => setTimeout(() => { if (DESK.matches) { const el = $('#cab'); if (el) { const st = el.scrollTop; el.innerHTML = cabHTML(); el.scrollTop = st; } } }, 60));
 
-setTimeout(() => { const m = location.search.match(/[?&]ref=([A-Z]{1,6}-[A-Z0-9]{4})/i); if (m && !S.me) { S.draft.ref = m[1].toUpperCase(); toast('A friend invited you to Pulso'); } }, 300);
+setTimeout(() => { const m = location.search.match(/[?&]ref=([A-Z]{1,6}-[A-Z0-9]{4})/i); if (m && !S.me) { S.draft.ref = m[1].toUpperCase(); toast('A friend invited you to USC'); } }, 300);
 };

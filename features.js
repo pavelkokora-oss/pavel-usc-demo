@@ -1,4 +1,4 @@
-// Pulso — product ideas layer: onboarding, For you, first-class gift, streaks, pushes, agent, gamification.
+// USC — product ideas layer: onboarding, For you, first-class gift, streaks, pushes, agent, gamification.
 window.PULSO_FEATURES = api => {
 const on = k => (window.PULSO_ALLOW ? window.PULSO_ALLOW(k) : true);
 const { S, D, A, VIEWS, SHEETS, ACT, HOOKS, esc, ui, uif, render, renderSheet, push, toast, openSheet, persist, saveMe,
@@ -128,7 +128,7 @@ function sendPush(n) {
   const note = { id: Date.now() + '', at: Date.now(), read: false, ...n };
   S.notes.unshift(note); S.notes = S.notes.slice(0, 30); persist();
   const el = $('#push'); if (!el) return;
-  el.innerHTML = `<button class="push-in" data-a="openpush" data-id="${note.id}"><span class="pi">${uif('spark', 18)}</span><span class="pt"><span class="pr"><b>PULSO</b><small>now</small></span><strong>${esc(n.title)}</strong><em>${esc(n.body)}</em></span></button>`;
+  el.innerHTML = `<button class="push-in" data-a="openpush" data-id="${note.id}"><span class="pi">${uif('spark', 18)}</span><span class="pt"><span class="pr"><b>USC</b><small>now</small></span><strong>${esc(n.title)}</strong><em>${esc(n.body)}</em></span></button>`;
   el.classList.add('show'); clearTimeout(pushT); pushT = setTimeout(() => el.classList.remove('show'), 7000);
   osNotify(n.title, n.body);
   const bell = $('.bell'); if (bell && !bell.querySelector('.dot')) bell.insertAdjacentHTML('beforeend', '<i class="dot"></i>');
@@ -433,7 +433,7 @@ const msgHTML = m => m.from === 'me' ? `<div class="msg mine"><p>${esc(m.text)}<
   m.typing ? `<div class="msg bot"><p class="typing"><i></i><i></i><i></i></p></div>` :
   `<div class="msg bot"><p>${esc(m.text)}</p>${m.items?.length ? `<div class="agl">${m.items.map(agItem).join('')}</div>` : ''}${m.chips?.length ? `<div class="agc">${m.chips.map(c => `<button class="chip" data-a="agchip" data-t="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}</div>`;
 VIEWS.agent = () => {
-  const hi = { from: 'bot', text: `Hi${S.me ? ' ' + S.me.first : ''}! I'm your Pulso agent. Tell me what you feel like doing — type it or tap the mic, in English or Russian. I'll find classes that fit your time and place.`, chips: STARTERS };
+  const hi = { from: 'bot', text: `Hi${S.me ? ' ' + S.me.first : ''}! I'm your USC agent. Tell me what you feel like doing — type it or tap the mic, in English or Russian. I'll find classes that fit your time and place.`, chips: STARTERS };
   const lang = S.agLang || ((navigator.language || 'en').startsWith('ru') ? 'ru-RU' : 'en-US');
   return `<header class="top ag-h"><h1><span class="ag-i">${uif('spark', 20)}</span>Agent</h1><button class="chip" data-a="aglang" aria-label="Voice language">${ui('mic', 14)} ${lang.slice(0, 2).toUpperCase()}</button></header>
     <div class="chat">${[hi, ...S.chat].map(msgHTML).join('')}</div>

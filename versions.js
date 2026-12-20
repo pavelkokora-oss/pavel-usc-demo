@@ -1,4 +1,4 @@
-// Pulso — demo versions.
+// USC — demo versions.
 // V1: Pavel's shortlist per funnel step (paid members, no free trial).
 // V2: strictly the two goals of the role (own activation, own membership management).
 // Full: everything prototyped (growth.js + features.js as they were).
@@ -71,7 +71,7 @@ function showLockList(list, caption) {
   $('#lock')?.remove();
   $('#app').insertAdjacentHTML('beforeend', `<div id="lock" class="lock"><div class="lk-demo">Mobile push · ${esc(caption || LOCK[0].when)}</div>
     <div class="lk-top"><small>${day.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' })}</small><b>${hm(at)}</b></div>
-    <div class="lk-list">${LOCK.map((n, i) => `<button class="lk-n" data-a="lockopen" data-i="${i}"><span class="pi">${api.uif('spark', 16)}</span><span class="pt"><span class="pr"><b>PULSO</b><small>${LOCK.length > 1 ? esc(n.when) : 'now'}</small></span><strong>${esc(n.title)}</strong><em>${esc(n.body)}</em></span></button>`).join('')}</div>
+    <div class="lk-list">${LOCK.map((n, i) => `<button class="lk-n" data-a="lockopen" data-i="${i}"><span class="pi">${api.uif('spark', 16)}</span><span class="pt"><span class="pr"><b>USC</b><small>${LOCK.length > 1 ? esc(n.when) : 'now'}</small></span><strong>${esc(n.title)}</strong><em>${esc(n.body)}</em></span></button>`).join('')}</div>
     <button class="lk-x" data-a="lockclose">Tap a notification to open the app · close</button></div>`);
 }
 ACT.lockclose = () => $('#lock')?.remove();
@@ -221,9 +221,9 @@ SHEETS.flame = () => {
 ACT.flamesheet = () => { G.track('flame_opened'); openSheet({ v: 'flame' }); };
 SHEETS.support = () => { const m = S.sup?.msgs || [];
   return `<header class="bar"><button class="ib" data-a="closesheet" aria-label="Close">${ui('close')}</button><h1>Help & support</h1><div class="rt"></div></header>
-    <div class="pg sup">${S.sup?.human ? `<div class="sup-h"><span class="sup-av">M</span><div><b>Marta · Pulso support team</b><small><i class="live"></i>${S.sup.joined ? 'In the chat' : 'Request sent · usually replies in about 2 min'}</small></div></div>` : `<div class="sup-h"><span class="sup-av ai">${ui('spark', 18)}</span><div><b>Pulso Assistant</b><small><i class="live"></i>AI · support and finding classes · 24/7</small></div></div>`}
+    <div class="pg sup">${S.sup?.human ? `<div class="sup-h"><span class="sup-av">M</span><div><b>Marta · USC support team</b><small><i class="live"></i>${S.sup.joined ? 'In the chat' : 'Request sent · usually replies in about 2 min'}</small></div></div>` : `<div class="sup-h"><span class="sup-av ai">${ui('spark', 18)}</span><div><b>USC Assistant</b><small><i class="live"></i>AI · support and finding classes · 24/7</small></div></div>`}
     <p class="demo-n sup-dn">Demo · “Talk to a person” appears only when the agent picks up negative sentiment or a critical issue (health, safety, money dispute), or can't solve it after 2 tries. Try: “this is terrible”.</p>
-    <div class="msg bot"><small class="msg-who">Pulso Assistant · AI</small><p>Hi${S.me ? ` ${esc(S.me.first)}` : ''}! What can I help you with?</p></div>
+    <div class="msg bot"><small class="msg-who">USC Assistant · AI</small><p>Hi${S.me ? ` ${esc(S.me.first)}` : ''}! What can I help you with?</p></div>
     ${m.length ? '' : `${TOPICS.map(x => `<button class="scn" data-a="suptopic" data-id="${x.id}"><span><b>${x.t}</b></span>${ui('chev', 18)}</button>`).join('')}`}
     <div class="chat">${m.map(supMsg).join('')}</div>
     ${S.sup?.human || !S.sup?.offer ? '' : `<button class="btn ghost sm sup-hum" data-a="suphuman">${ui('user', 16)} Talk to a person</button>`}</div>
@@ -234,7 +234,7 @@ function say(text, reply) {
   later(() => { const i = m.findIndex(x => x.typing); if (i >= 0) m.splice(i, 1, reply()); if (S.sheet?.v === 'support') { renderSheet(); supScroll(); } }, 1100);
 }
 ACT.support = () => { S.sup = S.sup || { msgs: [] }; G.track('support_opened'); openSheet({ v: 'support' }); };
-const AI = 'Pulso Assistant · AI';
+const AI = 'USC Assistant · AI';
 const NEG_RE = /\b(terrible|awful|worst|horrible|angry|furious|unacceptable|scam|rip.?off|disappointed|hate|ridiculous|complain|complaint|lawyer|charged twice|double charged|injur|hurt|pain|accident|unsafe|harass|emergency|doctor|sick|stolen|rude)\w*|ужас|отврат|кошмар|обман|травм|больно/i;
 // escalation: negative / critical intent, or the agent failed twice → offer a person
 function escalate(why) { S.sup.offer = true; S.sup.msgs.push({ sys: `Demo · escalation: ${why} → person offered`, demo: true }); G.track('support_escalation', { why }); }

@@ -1,4 +1,4 @@
-// Pulso — demo data. Studios, ratings and schedules are fictional.
+// USC — demo data. Studios, ratings and schedules are fictional.
 window.PULSO_DATA = (() => {
   const POPULAR = ['Yoga', 'Fitness', 'Sauna', 'Swimming', 'Wellness', 'Dance', 'Massage', 'Spa'];
   const ALL = ['Aerial', 'Aqua', 'Archery', 'Badminton', 'Barre', 'Baseball', 'Basketball', 'Beach Volleyball',

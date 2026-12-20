@@ -1,4 +1,4 @@
-// Pulso — generated cover art and icons (inline SVG, no remote images).
+// USC — generated cover art and icons (inline SVG, no remote images).
 window.PULSO_ART = (() => {
   const ICON = {
     swim: '<path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="17" cy="6.5" r="2"/><path d="M5 12l5-4 3 2.5 3-2"/>',

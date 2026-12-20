@@ -262,7 +262,7 @@ const VIEWS = {
         <button data-a="plans">${ui('tag', 20)}<span>Memberships & prices</span>${ui('chev', 18)}</button>
         <button data-a="toast" data-t="Corporate offers: enter your work email on any venue page">${ui('brief', 20)}<span>Corporate plan</span>${ui('chev', 18)}</button>
         <button data-a="logout">${ui('logout', 20)}<span>Log out</span></button></nav>
-      <p class="mut pad small">Pulso demo · data is stored only on this device. <button class="lnk" data-a="wipe">Delete demo account</button></p>`;
+      <p class="mut pad small">USC demo · data is stored only on this device. <button class="lnk" data-a="wipe">Delete demo account</button></p>`;
   },
   venue({ id }) {
     const v = V(id), cls = v.classes ? v.classes.reduce((n, c) => n + c.times.length, 0) * 5 : 0;
@@ -321,7 +321,7 @@ const VIEWS = {
         ${S.me?.plan === p.id ? '<button class="btn ghost wide" disabled>Your current plan</button>' : `<button class="btn wide" data-a="pickplan" data-p="${p.id}">${S.me ? `Switch to ${p.id}` : `Sign up with ${p.id}`}</button>`}
         <ul><li>${ui('check', 16)} ${p.venues} partner venues</li><li>${ui('check', 16)} Up to ${p.online} live online class check-ins</li><li>${ui('check', 16)} Unlimited video on demand</li>${p.plus ? `<li class="pl">${ui('star', 16)} Up to ${p.plus} Plus check-ins for activities like EMS, padel or cryo – including ${p.massages} massage${p.massages > 1 ? 's' : ''}</li>` : ''}</ul></article>`).join('')}
       <section class="terms"><h3>${d.label} membership terms</h3><ul>${d.terms.map(t => `<li>${t}</li>`).join('')}</ul>${S.dur !== 'monthly' ? `<p class="mut">Your ${d.label.toLowerCase()} membership converts to a monthly membership after it expires.</p>` : ''}<p class="mut small">*All prices include VAT. At partner venues you can check in daily, 4x or 8x per calendar month. Multiple check-ins at the same venue on the same day aren't allowed.</p></section>
-      <button class="corp" data-a="corp">${ui('brief', 20)}<span><b>Employee discount</b>Unlock your company's special price for Pulso.</span></button>
+      <button class="corp" data-a="corp">${ui('brief', 20)}<span><b>Employee discount</b>Unlock your company's special price for USC.</span></button>
       <section class="faq"><h2>Your questions answered</h2>${D.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section></div>`;
   },
   signup() {
@@ -340,7 +340,7 @@ const VIEWS = {
         ${S.promo ? `<div class="promo-in"><input id="su-promo" placeholder="Promo or referral code"><button class="btn sm" data-a="promo">Apply</button></div>` : `<button class="lnk" data-a="promoopen">Add promo or referral code</button>`}
         <div class="kv"><span>${p.id} ${d.label} Membership<br><small class="mut">Renews on ${dmy(renew)}</small></span><span>${eur(p.price[S.dur], 1)} / month*</span></div>
         <div class="kv tot"><span>Due today</span><span>${eur(p.price[S.dur], 1)}</span></div><button class="lnk" data-a="plans">Change membership</button></section>
-      <label class="cb"><input type="checkbox" id="su-news" data-draft="news" ${dr.news ? 'checked' : ''}><i></i><span>I want to be updated via email about new products, offers and services by Pulso and its partners.</span></label>
+      <label class="cb"><input type="checkbox" id="su-news" data-draft="news" ${dr.news ? 'checked' : ''}><i></i><span>I want to be updated via email about new products, offers and services by USC and its partners.</span></label>
       <label class="cb${e.terms ? ' err' : ''}"><input type="checkbox" id="su-terms" data-draft="terms" ${dr.terms ? 'checked' : ''}><i></i><span>I have read and agree to the Terms and Conditions and the Privacy Policy.*</span></label>
       <button class="btn wide" data-a="tosummary">Continue to payment</button></div>`;
   },
@@ -355,12 +355,12 @@ const VIEWS = {
   },
   welcome() {
     const p = plan(S.me.plan);
-    return `<div class="gate"><span class="okc">${ui('check', 44)}</span><h2>Welcome to Pulso, ${esc(S.me.first)}!</h2><p>Your ${p.id} membership is active from ${dmy(parseYmd(S.me.start))}. ${p.checkins} check-ins per month across Barcelona.</p><button class="btn" data-a="done" data-tab="classes">Find a class</button><button class="btn ghost" data-a="done" data-tab="venues">Explore venues</button></div>`;
+    return `<div class="gate"><span class="okc">${ui('check', 44)}</span><h2>Welcome to USC, ${esc(S.me.first)}!</h2><p>Your ${p.id} membership is active from ${dmy(parseYmd(S.me.start))}. ${p.checkins} check-ins per month across Barcelona.</p><button class="btn" data-a="done" data-tab="classes">Find a class</button><button class="btn ghost" data-a="done" data-tab="venues">Explore venues</button></div>`;
   },
 };
 const whyTxt = c => ({ login: 'Log in to book', plan: 'Not included in your membership', venue: `Monthly limit at this venue reached (${c.lim})`, total: 'All check-ins for this month are used', trial: 'Your free classes are used. Pick a membership to keep going' }[c.why] || '');
 const steps = n => `<ol class="steps">${['Select membership', 'Sign up', 'Payment'].map((t, i) => `<li class="${i + 1 < n ? 'done' : i + 1 === n ? 'on' : ''}"><i>${i + 1 < n ? ui('check', 12) : i + 1}</i>${t}</li>`).join('')}</ol>`;
-const logo = () => `<svg viewBox="0 0 88 24" height="22" aria-label="Pulso"><path d="M2 13h5l3-8 5 15 3-7h4" fill="none" stroke="#4c9dff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="18" font-weight="800" font-size="17" fill="currentColor" font-family="Manrope,system-ui,sans-serif">pulso</text></svg>`;
+const logo = () => `<svg viewBox="0 0 88 24" height="22" aria-label="USC"><path d="M2 13h5l3-8 5 15 3-7h4" fill="none" stroke="#4c9dff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="18" font-weight="800" font-size="17" fill="currentColor" font-family="Manrope,system-ui,sans-serif">USC</text></svg>`;
 function qr(seed) {
   let h = hash(seed || 'pulso'), cells = '';
   const n = 21, on = (x, y) => { const f = (a, b) => x >= a && x < a + 7 && y >= b && y < b + 7; return f(0, 0) || f(n - 7, 0) || f(0, n - 7); };
@@ -427,7 +427,7 @@ const SHEETS = {
       <label class="fld"><span>Password</span><div class="pw"><input id="li-pw" type="${S.pwShow ? 'text' : 'password'}" placeholder="••••••" autocomplete="current-password"><button class="ib sm" data-a="pwshow" aria-label="Show password">${ui('eye', 18)}</button></div></label>
       ${S.login.err ? `<p class="errt">${esc(S.login.err)}</p>` : ''}
       <button class="btn wide" data-a="dologin">Log in</button><button class="lnk c" data-a="toast" data-t="Demo: password reset is not available">Forgot Password?</button>
-      <div class="or"><span>New to Pulso?</span></div><button class="btn ghost wide" data-a="plans">See memberships</button></div>`;
+      <div class="or"><span>New to USC?</span></div><button class="btn ghost wide" data-a="plans">See memberships</button></div>`;
   },
   sched({ id }) {
     const v = V(id), i = S.schedDay || 0, fr = freeOn(i, v), cl = classesOn(i, v);
@@ -551,12 +551,12 @@ const ACT = {
   sched: e => { S.schedDay = 0; openSheet({ v: 'sched', id: e.dataset.id }); },
   sday: e => { S.schedDay = +e.dataset.i; renderSheet(); },
   corp: () => openSheet({ v: 'corp' }),
-  corpcheck: () => { const v = $('#corp-email').value.trim(); const ok = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v); $('#corp-res').textContent = !ok ? 'Please enter a valid work email.' : /gmail|hotmail|yahoo|outlook|icloud/i.test(v) ? 'This looks like a personal email. Use your work address.' : `No company offer found for ${v.split('@')[1]} yet (demo). Ask your HR team about Pulso.`; },
+  corpcheck: () => { const v = $('#corp-email').value.trim(); const ok = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v); $('#corp-res').textContent = !ok ? 'Please enter a valid work email.' : /gmail|hotmail|yahoo|outlook|icloud/i.test(v) ? 'This looks like a personal email. Use your work address.' : `No company offer found for ${v.split('@')[1]} yet (demo). Ask your HR team about USC.`; },
   login: () => { S.login = { email: S.login.email, err: '' }; S.pwShow = false; openSheet({ v: 'login' }); },
   pwshow: () => { S.pwShow = !S.pwShow; const i = $('#su-pw') || $('#li-pw'); if (i) i.type = S.pwShow ? 'text' : 'password'; },
   dologin: () => { const em = $('#li-email').value.trim().toLowerCase(), pw = $('#li-pw').value; S.login.email = em;
     if (!em || !pw) { S.login.err = 'Enter your email and password.'; return renderSheet(); }
-    const acc = S.accounts[em]; if (!acc) { S.login.err = 'No Pulso account with this email on this device. Choose a membership to sign up.'; return renderSheet(); }
+    const acc = S.accounts[em]; if (!acc) { S.login.err = 'No USC account with this email on this device. Choose a membership to sign up.'; return renderSheet(); }
     S.me = acc; persist(); S.sheet = null; render(); toast(`Welcome back, ${acc.first}`); },
   logout: () => { S.me = null; persist(); render(); toast('Logged out'); },
   wipe: () => { if (S.me) delete S.accounts[S.me.email]; S.me = null; persist(); render(); toast('Demo account deleted'); },
