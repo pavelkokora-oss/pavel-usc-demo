@@ -629,3 +629,4 @@ body.desk .fl{top:22px}body.desk .fl.l{left:20px}body.desk .fl.r{right:20px}
 @media (max-width:999px){#topdisc{display:none}}
 .disc-x{position:absolute;right:10px;top:8px;background:transparent;border:1px solid #5a4b1c;border-radius:10px;color:#ffd54a;font-size:12px;font-weight:700;padding:4px 10px;cursor:pointer}.disc-x:hover{background:#2a2414}
 body.desk #topdisc>b{flex:none;white-space:nowrap}
+body.desk #topdisc[hidden],#topdisc[hidden]{display:none}
