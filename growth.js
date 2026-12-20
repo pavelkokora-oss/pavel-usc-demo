@@ -429,8 +429,8 @@ function setScenario(id) {
   if (!S._quiet) toast(`Scenario: ${scenById(id).t}`);
 }
 SHEETS.scen = () => `<header class="bar"><button class="ib" data-a="closesheet" aria-label="Close">${ui('close')}</button><h1>Demo scenarios</h1><div class="rt"></div></header><div class="pg">
-  <div class="chipw">${['v1', 'extra'].filter(k => VERS[k]).map(k => `<button class="chip${S.ver === k ? ' on' : ''}" data-a="setver" data-v="${k}">${VERS[k].name} · ${VERS[k].sub}</button>`).join('')}</div>
-  <p class="mut small">${curVer().d} Data is synthetic and stays on this device.</p>
+  <div class="chipw">${['v1', 'extra'].filter(k => VERS[k]).map(k => `<button class="chip${S.ver === k ? ' on' : ''}" data-a="setver" data-v="${k}">${VERS[k].name}</button>`).join('')}</div>
+  <p class="mut small">${curVer().d ? curVer().d + ' ' : ''}Data is synthetic and stays on this device.</p>
   ${curVer().scen.map(x => x.g ? `<h2 class="fh">${x.g}</h2>` : `<button class="scn${x.push ? ' pz' : ''}" data-a="${x.push ? 'cabpush' : 'setscen'}" data-id="${x.id}"><span><b>${x.push ? '🔔 ' : ''}${x.t}</b><small>${x.s}</small></span>${ui('chev', 18)}</button>`).join('')}
   <button class="lnk c" data-a="fabhide">${S.fabOff ? 'Show' : 'Hide'} the Demo button</button></div>`;
 ACT.scen = () => openSheet({ v: 'scen' });
@@ -573,7 +573,7 @@ function stateRows() {
 const VERS = { full: { name: 'Full', sub: 'All ideas', d: 'Everything prototyped: visit counter, AI agent, lock-screen pushes, referrals, win-back, renewal — on top of V1 and V2. Paid members, no free trial.', scen: SCEN, feats: FEATS } };
 const curVer = () => VERS[S.ver] || VERS.full;
 const groupsOf = list => { const gs = []; let cur = null; for (const x of list) { if (x.g) { cur = { g: x.g, items: [] }; gs.push(cur); } else cur.items.push(x); } return gs; };
-const verTabs = () => `<div class="cab-ver">${['v1', 'extra'].filter(k => VERS[k]).map(k => `<button class="${S.ver === k ? 'on' : ''}" data-a="setver" data-v="${k}"><b>${VERS[k].name}</b><small>${VERS[k].sub}</small></button>`).join('')}</div><p class="cab-vd">${curVer().d}</p>`;
+const verTabs = () => `<div class="cab-ver">${['v1', 'extra'].filter(k => VERS[k]).map(k => `<button class="${S.ver === k ? 'on' : ''}" data-a="setver" data-v="${k}"><b>${VERS[k].name}</b>${VERS[k].sub ? `<small>${VERS[k].sub}</small>` : ''}</button>`).join('')}</div>${curVer().d ? `<p class="cab-vd">${curVer().d}</p>` : ''}`;
 const pzBox = items => { const x = items.find(y => y.push && y.id === S.cabPush); return x && x.c ? `<div class="cab-pz">${esc(x.c)}</div>` : ''; };
 function cabHTML() {
   const vv = curVer(), groups = groupsOf(vv.scen), FEATS = vv.feats;
