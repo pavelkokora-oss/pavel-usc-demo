@@ -15,7 +15,7 @@ const ALLOW = {
   v1: new Set(['expect', 'visited', 'renewal', 'because', 'month', 'outHome', 'upProfile', 'support', 'pushSeries', 'reminders']),
   v2: new Set(['renewal', 'fit', 'checklist', 'habit', 'expect', 'resched', 'reminders']),
 };
-ALLOW.extra = new Set([...ALLOW.v1, 'agent', 'ref', 'resched', 'habit', 'checklist', 'fit', 'winback']);
+ALLOW.extra = new Set([...ALLOW.v1, 'agent', 'ref', 'habit', 'winback']);
 const on = k => (ALLOW[S.ver] || ALLOW.full).has(k);
 window.PULSO_ALLOW = on;
 let stored = null; try { stored = localStorage.getItem('uscdemo.ver'); } catch {}
@@ -376,7 +376,7 @@ const XF = [
   { id: 'xagent', t: 'Agent tab', d: 'Say what you feel like, get bookable classes — text or voice', k: 'First booking', run: () => { sc('v1home'); S.tab = 'agent'; render(); } },
   { id: 'xhabit', t: '“Same time next week?”', d: 'One-tap rebooking of the slot you just did', k: '2nd visit ≤ 30d', run: () => { sc('v1after2'); quiet(); G.flash('.habit'); } },
 ];
-G.VERS.extra = { name: 'Additional features', sub: '', d: '', only: true, tail: '<p class="cab-more">…and much more</p><div class="cab-other"><b>Other changes</b><img src="trustpilot.png" alt="Urban Sports Club on Trustpilot: 4,195 reviews, rating 3.2"><p>Trustpilot: 4,195 reviews, rating 3.2. A huge base of ready feedback to improve the whole product: support, cancellation, pause, check-in.</p></div>', scen: XS, feats: XF, start: 'v1home' };
+G.VERS.extra = { name: 'Additional ideas', sub: '', d: '', only: true, tail: '<p class="cab-more">…and could be much more</p><div class="cab-other"><b>Other changes</b><img src="trustpilot.png" alt="Urban Sports Club on Trustpilot: 4,195 reviews, rating 3.2"><p>Trustpilot: 4,195 reviews, rating 3.2. A huge base of ready feedback to improve the whole product: support, cancellation, pause, check-in.</p></div>', scen: XS, feats: XF, start: 'v1home' };
 
 /* ================= onboarding: demo notes on when it opens and where answers go ================= */
 const prevOnb = VIEWS.onb;
